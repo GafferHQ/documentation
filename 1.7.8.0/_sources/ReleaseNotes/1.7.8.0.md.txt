@@ -1,0 +1,37 @@
+1.7.8.0
+=======
+
+> Note : GafferML is not included in this release due to the unexpected removal of the [ONNX Runtime repository](https://github.com/microsoft/onnxruntime).
+
+Improvements
+------------
+
+- MeshSplit : Added `ignoreMissing` plug.
+- Cycles : Added render-time translation of `UsdPreviewSurface` normal maps, these require a FaceVarying `uv` primitive variable to render correctly.
+- Parent, Duplicate, Instancer, Group, MergeScenes : Improved performance when handling large numbers of sets.
+- Viewer : Added a search field to the channels menu.
+- RampPlug : Added ability to load `.gfr` files saved from Gaffer 1.8.
+- Arnold : Enabled automatic instancing when `ai:polymesh:subdiv_iterations` is zero, even when the other subdivision attributes imply view-dependence.
+
+Fixes
+-----
+
+- Cycles :
+  - Fixed bug which passed unsupported attribute types to Cycles as empty attributes. Unsupported attributes now emit warnings at render time ([#6315](https://github.com/GafferHQ/gaffer/issues/6315)).
+  - Fixed unstable Cryptomatte material IDs for objects with more than one AOV shader.
+- StandardLightVisualiser, RenderManLightVisualiser : Fixed bug where disabling the 3d viewer's "Use GL Lines" option could cause crashes or incorrect drawing when viewing lights with ray or portal visualisations ([#7241](https://github.com/GafferHQ/gaffer/issues/7241)).
+- GoboVisualiser : Fixed bug where disabling the 3d viewer's "Use GL Lines" option could cause crashes or incorrect drawing when the `gl:light:drawingMode` attribute is set to wireframe.
+- Light : Fixed duplicate set names if `defaultLights` or `__lights` was entered via the `sets` plug.
+- PaintTool : Fixed overlapping rendering when using raytraced viewport.
+- DataStore : Fixed potential hang calling `setEntry()` or `removeEntry()` from Python.
+- Plug : Fixed potential hang calling `removeOutputs()` from Python.
+- Display : Fixed potential hang calling `setDriver()` from Python.
+- Viewer, InteractiveRender : Fixed bug preventing updates to PointInstancers when the `render:includedPurposes` or `render:deformationBlur` options were changed.
+- ImageSelectionTool, PaintTool : Fixed potential hangs.
+
+API
+---
+
+- SceneAlgo : Added `mergeSetNames()` function.
+- RampPlug : Added `addPoint( xDefaultValue, yDefaultValue )` overload and `XType` and `YType` type aliases.
+
