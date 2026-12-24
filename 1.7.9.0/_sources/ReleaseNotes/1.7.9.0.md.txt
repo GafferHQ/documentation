@@ -1,0 +1,8 @@
+1.7.9.0
+=======
+
+Improvements
+------------
+
+- RenderMan : Added support for RenderMan 28.0.
+
